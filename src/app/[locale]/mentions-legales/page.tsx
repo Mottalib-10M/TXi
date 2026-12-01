@@ -38,13 +38,13 @@ export default async function LegalPage({ params }: Props) {
       <main className="flex-grow pt-28 pb-20">
         <div className="max-w-3xl mx-auto px-6 prose prose-neutral prose-sm">
           <h1 className="text-3xl md:text-4xl font-semibold tracking-tight mb-8">
-            {isFr ? "Mentions legales" : "Legal Notice"}
+            {isFr ? "Mentions légales" : "Legal Notice"}
           </h1>
 
           {/* Editeur */}
           <section className="mb-10">
             <h2 className="text-xl font-semibold mb-3">
-              {isFr ? "1. Editeur du site" : "1. Site Publisher"}
+              {isFr ? "1. Éditeur du site" : "1. Site Publisher"}
             </h2>
             <div className="text-sm text-neutral-600 font-light leading-relaxed space-y-1">
               <p>
@@ -62,7 +62,7 @@ export default async function LegalPage({ params }: Props) {
                 </a>
               </p>
               <p>
-                <strong>{isFr ? "Telephone" : "Phone"} :</strong>{" "}
+                <strong>{isFr ? "Téléphone" : "Phone"} :</strong>{" "}
                 <a href="tel:+33759592934" className="underline">
                   07 59 59 29 34
                 </a>
@@ -76,7 +76,7 @@ export default async function LegalPage({ params }: Props) {
             </div>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mt-3">
               {isFr
-                ? "L'editeur assume la responsabilite editoriale de l'ensemble des contenus publies sur le site, a l'exception des resultats de calcul de prix qui dependent des donnees saisies par l'utilisateur et des parametres tarifaires en vigueur a la date de la consultation."
+                ? "L'éditeur assume la responsabilité éditoriale de l'ensemble des contenus publiés sur le site, à l'exception des résultats de calcul de prix qui dépendent des données saisies par l'utilisateur et des paramètres tarifaires en vigueur à la date de la consultation."
                 : "The publisher assumes editorial responsibility for all content published on the website, with the exception of price calculation results which depend on data entered by the user and tariff parameters in effect at the date of consultation."}
             </p>
           </section>
@@ -84,11 +84,11 @@ export default async function LegalPage({ params }: Props) {
           {/* Hebergement */}
           <section className="mb-10">
             <h2 className="text-xl font-semibold mb-3">
-              {isFr ? "2. Hebergement" : "2. Hosting"}
+              {isFr ? "2. Hébergement" : "2. Hosting"}
             </h2>
             <div className="text-sm text-neutral-600 font-light leading-relaxed space-y-1">
               <p>
-                <strong>{isFr ? "Hebergeur" : "Host"} :</strong> Vercel Inc.
+                <strong>{isFr ? "Hébergeur" : "Host"} :</strong> Vercel Inc.
               </p>
               <p>
                 <strong>{isFr ? "Adresse" : "Address"} :</strong> 440 N Barranca
@@ -108,7 +108,7 @@ export default async function LegalPage({ params }: Props) {
             </div>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mt-3">
               {isFr
-                ? "Vercel est une plateforme cloud de deploiement statique et serverless. L'infrastructure repose sur un reseau edge mondial qui sert les pages depuis le serveur le plus proche de chaque visiteur. Le protocole HTTPS est utilise pour chiffrer toutes les donnees en transit. En tant qu'hebergeur technique, Vercel n'exerce aucun controle editorial sur le contenu du site."
+                ? "Vercel est une plateforme cloud de déploiement statique et serverless. L'infrastructure repose sur un réseau edge mondial qui sert les pages depuis le serveur le plus proche de chaque visiteur. Le protocole HTTPS est utilisé pour chiffrer toutes les données en transit. En tant qu'hébergeur technique, Vercel n'exerce aucun contrôle éditorial sur le contenu du site."
                 : "Vercel is a cloud platform for static and serverless deployment. The infrastructure relies on a global edge network that serves pages from the server closest to each visitor. HTTPS is used to encrypt all data in transit. As a technical hosting provider, Vercel does not exercise editorial control over the website's content."}
             </p>
           </section>
@@ -117,17 +117,17 @@ export default async function LegalPage({ params }: Props) {
           <section className="mb-10">
             <h2 className="text-xl font-semibold mb-3">
               {isFr
-                ? "3. Propriete intellectuelle"
+                ? "3. Propriété intellectuelle"
                 : "3. Intellectual Property"}
             </h2>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "L'ensemble du contenu de ce site (textes, images, logos, elements graphiques, logiciels, algorithmes de calcul) est protege par le droit d'auteur et le droit de la propriete intellectuelle, conformement aux articles L.111-1 et suivants du Code de la Propriete Intellectuelle. Toute reproduction, representation, modification ou adaptation, totale ou partielle, est interdite sans autorisation prealable ecrite de TaxiNeo."
+                ? "L'ensemble du contenu de ce site (textes, images, logos, éléments graphiques, logiciels, algorithmes de calcul) est protégé par le droit d'auteur et le droit de la propriété intellectuelle, conformément aux articles L.111-1 et suivants du Code de la Propriété Intellectuelle. Toute reproduction, représentation, modification ou adaptation, totale ou partielle, est interdite sans autorisation préalable écrite de TaxiNeo."
                 : "All content on this site (texts, images, logos, graphics, software, calculation algorithms) is protected by copyright and intellectual property law under Articles L.111-1 et seq. of the French Intellectual Property Code. Any reproduction, representation, modification or adaptation, in whole or in part, is prohibited without prior written authorization from TaxiNeo."}
             </p>
             <p className="text-sm text-neutral-600 font-light leading-relaxed">
               {isFr
-                ? "Les utilisateurs sont autorises a consulter le site pour un usage personnel et non commercial. Les citations breves a des fins informatives sont autorisees sous reserve de mention de la source."
+                ? "Les utilisateurs sont autorisés à consulter le site pour un usage personnel et non commercial. Les citations brèves à des fins informatives sont autorisées sous réserve de mention de la source."
                 : "Users are authorized to browse the website for personal, non-commercial use. Brief quotations for informational purposes are permitted provided the source is credited."}
             </p>
           </section>
@@ -136,17 +136,17 @@ export default async function LegalPage({ params }: Props) {
           <section className="mb-10">
             <h2 className="text-xl font-semibold mb-3">
               {isFr
-                ? "4. Protection des donnees personnelles"
+                ? "4. Protection des données personnelles"
                 : "4. Personal Data Protection"}
             </h2>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "Conformement au Reglement General sur la Protection des Donnees (RGPD) et a la loi Informatique et Libertes du 6 janvier 1978 modifiee, vous disposez d'un droit d'acces, de rectification, de suppression, de limitation du traitement, de portabilite et d'opposition concernant vos donnees personnelles."
+                ? "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés du 6 janvier 1978 modifiée, vous disposez d'un droit d'accès, de rectification, de suppression, de limitation du traitement, de portabilité et d'opposition concernant vos données personnelles."
                 : "In accordance with the General Data Protection Regulation (GDPR) and the French Data Protection Act of January 6, 1978, you have the right to access, rectify, delete, restrict processing, data portability, and object to processing of your personal data."}
             </p>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "Les donnees collectees sur ce site (nom, email, telephone, adresses de depart et d'arrivee) sont utilisees exclusivement pour le traitement de vos reservations de taxi et la gestion de votre compte. Ces donnees ne sont jamais vendues, echangees ou transferees a des tiers a des fins commerciales."
+                ? "Les données collectées sur ce site (nom, email, téléphone, adresses de départ et d'arrivée) sont utilisées exclusivement pour le traitement de vos réservations de taxi et la gestion de votre compte. Ces données ne sont jamais vendues, échangées ou transférées à des tiers à des fins commerciales."
                 : "Data collected on this site (name, email, phone, pickup and drop-off addresses) is used exclusively for processing your taxi bookings and managing your account. This data is never sold, traded, or transferred to third parties for commercial purposes."}
             </p>
 
@@ -155,25 +155,25 @@ export default async function LegalPage({ params }: Props) {
             </h3>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "Le responsable du traitement des donnees est Radif Partners, joignable a l'adresse contact@taxineo.fr. Compte tenu de la nature du site et de l'absence de traitement a grande echelle de donnees sensibles, la designation d'un Delegue a la Protection des Donnees (DPO) n'est pas legalement requise au titre de l'article 37 du RGPD."
+                ? "Le responsable du traitement des données est Radif Partners, joignable à l'adresse contact@taxineo.fr. Compte tenu de la nature du site et de l'absence de traitement à grande échelle de données sensibles, la désignation d'un Délégué à la Protection des Données (DPO) n'est pas légalement requise au titre de l'article 37 du RGPD."
                 : "The data controller is Radif Partners, reachable at contact@taxineo.fr. Given the nature of the website and the absence of large-scale processing of sensitive data, the appointment of a Data Protection Officer (DPO) is not legally required under Article 37 of the GDPR."}
             </p>
 
             <h3 className="text-base font-semibold mb-2 mt-4">
-              {isFr ? "4.2 Base legale du traitement" : "4.2 Legal Basis"}
+              {isFr ? "4.2 Base légale du traitement" : "4.2 Legal Basis"}
             </h3>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "Le traitement des donnees repose sur les bases legales suivantes au titre de l'article 6 du RGPD : la necessite contractuelle (Art. 6(1)(b)) pour le traitement des reservations, et l'interet legitime (Art. 6(1)(f)) pour la mesure anonyme de la stabilite du site, sa securite et les fichiers journaux."
+                ? "Le traitement des données repose sur les bases légales suivantes au titre de l'article 6 du RGPD : la nécessité contractuelle (Art. 6(1)(b)) pour le traitement des réservations, et l'intérêt légitime (Art. 6(1)(f)) pour la mesure anonyme de la stabilité du site, sa sécurité et les fichiers journaux."
                 : "Data processing is based on the following legal bases under Article 6 of the GDPR: contractual necessity (Art. 6(1)(b)) for processing bookings, and legitimate interest (Art. 6(1)(f)) for the anonymous stability check, site security and server log files."}
             </p>
 
             <h3 className="text-base font-semibold mb-2 mt-4">
-              {isFr ? "4.3 Duree de conservation" : "4.3 Data Retention"}
+              {isFr ? "4.3 Durée de conservation" : "4.3 Data Retention"}
             </h3>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "Les donnees de reservation sont conservees pendant la duree necessaire a l'execution du service, puis archivees conformement aux obligations legales. Les donnees de contact sont conservees pendant 3 ans a compter du dernier contact. Les fichiers journaux sont automatiquement supprimes apres 30 jours."
+                ? "Les données de réservation sont conservées pendant la durée nécessaire à l'exécution du service, puis archivées conformément aux obligations légales. Les données de contact sont conservées pendant 3 ans à compter du dernier contact. Les fichiers journaux sont automatiquement supprimés après 30 jours."
                 : "Booking data is retained for the duration necessary to perform the service, then archived in accordance with legal obligations. Contact data is retained for 3 years from last contact. Server log files are automatically deleted after 30 days."}
             </p>
 
@@ -182,12 +182,12 @@ export default async function LegalPage({ params }: Props) {
             </h3>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "Conformement au RGPD, vous disposez des droits suivants : droit d'acces (Art. 15), droit de rectification (Art. 16), droit a l'effacement (Art. 17), droit a la limitation du traitement (Art. 18), droit a la portabilite (Art. 20), droit d'opposition (Art. 21) et droit d'introduire une reclamation aupres d'une autorite de controle (Art. 77)."
+                ? "Conformément au RGPD, vous disposez des droits suivants : droit d'accès (Art. 15), droit de rectification (Art. 16), droit à l'effacement (Art. 17), droit à la limitation du traitement (Art. 18), droit à la portabilité (Art. 20), droit d'opposition (Art. 21) et droit d'introduire une réclamation auprès d'une autorité de contrôle (Art. 77)."
                 : "Under the GDPR, you have the following rights: right of access (Art. 15), right to rectification (Art. 16), right to erasure (Art. 17), right to restriction of processing (Art. 18), right to data portability (Art. 20), right to object (Art. 21), and right to lodge a complaint with a supervisory authority (Art. 77)."}
             </p>
             <p className="text-sm text-neutral-600 font-light leading-relaxed">
               {isFr
-                ? "Pour exercer vos droits, contactez-nous a : contact@taxineo.fr. Nous nous engageons a repondre dans un delai de 30 jours. Vous disposez egalement du droit de deposer une reclamation aupres de la CNIL (Commission Nationale de l'Informatique et des Libertes) : www.cnil.fr"
+                ? "Pour exercer vos droits, contactez-nous à : contact@taxineo.fr. Nous nous engageons à répondre dans un délai de 30 jours. Vous disposez également du droit de déposer une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés) : www.cnil.fr"
                 : "To exercise your rights, contact us at: contact@taxineo.fr. We undertake to respond within 30 days. You also have the right to lodge a complaint with the CNIL (French data protection authority): www.cnil.fr"}
             </p>
           </section>
@@ -216,12 +216,12 @@ export default async function LegalPage({ params }: Props) {
             </h2>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "Les sous-traitants suivants peuvent traiter des donnees pour notre compte :"
+                ? "Les sous-traitants suivants peuvent traiter des données pour notre compte :"
                 : "The following processors may handle data on our behalf:"}
             </p>
             <ul className="text-sm text-neutral-600 font-light leading-relaxed list-disc pl-6 space-y-1">
               <li>
-                <strong>Vercel Inc.</strong> &mdash; {isFr ? "Hebergement du site (Etats-Unis, clauses contractuelles types UE)" : "Website hosting (United States, EU standard contractual clauses)"}
+                <strong>Vercel Inc.</strong> &mdash; {isFr ? "Hébergement du site (États-Unis, clauses contractuelles types UE)" : "Website hosting (United States, EU standard contractual clauses)"}
               </li>
               <li>
                 <strong>Google Ireland Limited</strong> &mdash; {isFr ? "Google Analytics, mesure d'audience avec cookies, sans publicité (Irlande ; transfert possible à Google LLC sous Data Privacy Framework)" : "Google Analytics, audience measurement with cookies, no advertising (Ireland; possible transfer to Google LLC under the Data Privacy Framework)"}
@@ -259,22 +259,22 @@ export default async function LegalPage({ params }: Props) {
             </h2>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "TaxiNeo est une plateforme de mise en relation entre passagers et chauffeurs de taxi agrees. Les chauffeurs exercent en tant que professionnels independants titulaires d'une licence de taxi."
+                ? "TaxiNeo est une plateforme de mise en relation entre passagers et chauffeurs de taxi agréés. Les chauffeurs exercent en tant que professionnels indépendants titulaires d'une licence de taxi."
                 : "TaxiNeo is a platform connecting passengers with licensed taxi drivers. Drivers operate as independent professionals holding a taxi license."}
             </p>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "Les prix affiches sont des prix fixes, convenus avant la reservation. Ils incluent la prise en charge, le trajet et les peages eventuels sauf indication contraire."
+                ? "Les prix affichés sont des prix fixes, convenus avant la réservation. Ils incluent la prise en charge, le trajet et les péages éventuels sauf indication contraire."
                 : "Displayed prices are fixed prices, agreed upon before booking. They include pickup, the journey and any tolls unless otherwise stated."}
             </p>
             <p className="text-sm text-neutral-600 font-light leading-relaxed">
               {isFr
-                ? "L'utilisation du site implique l'acceptation pleine et entiere des presentes conditions. L'utilisateur s'engage a utiliser le site conformement a sa destination et aux reglementations en vigueur."
+                ? "L'utilisation du site implique l'acceptation pleine et entière des présentes conditions. L'utilisateur s'engage à utiliser le site conformément à sa destination et aux réglementations en vigueur."
                 : "Use of the site implies full acceptance of these terms. Users agree to use the site in accordance with its intended purpose and applicable regulations."}
             </p>
             <p id="contenus" className="text-sm text-neutral-600 font-light leading-relaxed mt-3">
               {isFr
-                ? "Contenus et comportements : aucune tolérance n'est accordée aux contenus choquants ou injurieux (photo, présentation, messages) ni aux comportements abusifs, menaçants ou discriminatoires. Chacun peut signaler un chauffeur (lien « Signaler » de son profil et de chaque course) ; une organisation ou un chauffeur connecté peut aussi le bloquer. Notre équipe examine chaque signalement sous 2 heures, retire le contenu en cause et peut suspendre le compte concerné. En cas d'urgence, appelez le 17 ou le 112."
+                ? "Contenus et comportements : aucune tolérance n'est accordée aux contenus choquants ou injurieux (photo, présentation, messages) ni aux comportements abusifs, menaçants ou discriminatoires. Chacun peut signaler un chauffeur (lien « Signaler » de son profil et de chaque course) ; une organisation ou un chauffeur connecté peut aussi le bloquer. Notre équipe examine chaque signalement sous 2 heures, retiré le contenu en cause et peut suspendre le compte concerné. En cas d'urgence, appelez le 17 ou le 112."
                 : "Content and conduct: there is no tolerance for objectionable or abusive content (photo, profile text, messages) or for abusive, threatening or discriminatory behaviour. Anyone can report a driver (\"Report\" link on their profile and on each ride); a signed-in organisation or driver can also block them. Our team reviews every report within 2 hours, removes the content concerned and can suspend the account. In an emergency, call 17 or 112."}
             </p>
           </section>
@@ -282,16 +282,16 @@ export default async function LegalPage({ params }: Props) {
           {/* Responsabilite */}
           <section className="mb-10">
             <h2 className="text-xl font-semibold mb-3">
-              {isFr ? "8. Limitation de responsabilite" : "8. Limitation of Liability"}
+              {isFr ? "8. Limitation de responsabilité" : "8. Limitation of Liability"}
             </h2>
             <p className="text-sm text-neutral-600 font-light leading-relaxed mb-3">
               {isFr
-                ? "TaxiNeo s'efforce de fournir des informations exactes et a jour. Toutefois, nous ne pouvons garantir l'exactitude ou l'exhaustivite des informations publiees sur le site. Les estimations de prix sont fournies a titre indicatif et peuvent varier en fonction des conditions de circulation, des deviations et des evenements imprevus."
+                ? "TaxiNeo s'efforce de fournir des informations exactes et à jour. Toutefois, nous ne pouvons garantir l'exactitude ou l'exhaustivité des informations publiées sur le site. Les estimations de prix sont fournies à titre indicatif et peuvent varier en fonction des conditions de circulation, des déviations et des événements imprévus."
                 : "TaxiNeo strives to provide accurate and up-to-date information. However, we cannot guarantee the accuracy or completeness of information published on the site. Price estimates are provided for guidance and may vary depending on traffic conditions, detours, and unforeseen events."}
             </p>
             <p className="text-sm text-neutral-600 font-light leading-relaxed">
               {isFr
-                ? "TaxiNeo ne saurait etre tenu responsable des dommages directs ou indirects resultant de l'utilisation du site, y compris la perte de donnees, les interruptions de service ou les dommages aux equipements des utilisateurs. Le site est fourni \"en l'etat\" sans garantie d'aucune sorte."
+                ? "TaxiNeo ne saurait être tenu responsable des dommages directs ou indirects résultant de l'utilisation du site, y compris la perte de données, les interruptions de service ou les dommages aux équipements des utilisateurs. Le site est fourni \"en l'état\" sans garantie d'aucune sorte."
                 : "TaxiNeo shall not be held liable for any direct or indirect damages resulting from the use of the site, including data loss, service interruptions, or damages to user equipment. The site is provided \"as is\" without warranties of any kind."}
             </p>
           </section>
@@ -303,7 +303,7 @@ export default async function LegalPage({ params }: Props) {
             </h2>
             <p className="text-sm text-neutral-600 font-light leading-relaxed">
               {isFr
-                ? "Le site peut contenir des liens vers des sites externes. L'editeur n'exerce aucun controle sur le contenu de ces sites tiers et decline toute responsabilite quant a leur contenu, leurs pratiques de confidentialite ou leur disponibilite."
+                ? "Le site peut contenir des liens vers des sites externes. L'éditeur n'exerce aucun contrôle sur le contenu de ces sites tiers et décline toute responsabilité quant à leur contenu, leurs pratiques de confidentialité ou leur disponibilité."
                 : "The site may contain links to external websites. The publisher has no control over the content of these third-party sites and disclaims all responsibility for their content, privacy practices, or availability."}
             </p>
           </section>
@@ -315,7 +315,7 @@ export default async function LegalPage({ params }: Props) {
             </h2>
             <p className="text-sm text-neutral-600 font-light leading-relaxed">
               {isFr
-                ? "Les presentes mentions legales sont soumises au droit francais. En cas de litige, une solution amiable sera recherchee prealablement a toute action judiciaire. A defaut, les tribunaux francais seront seuls competents. La nullite eventuelle d'une clause n'affectera pas les dispositions restantes."
+                ? "Les présentes mentions légales sont soumises au droit français. En cas de litige, une solution amiable sera recherchée préalablement à toute action judiciaire. À défaut, les tribunaux français seront seuls compétents. La nullité éventuelle d'une clause n'affectera pas les dispositions restantes."
                 : "These legal notices are subject to French law. In the event of a dispute, an amicable resolution will be sought before any legal action. Failing that, the French courts shall have sole jurisdiction. The potential invalidity of any clause shall not affect the remaining provisions."}
             </p>
           </section>
@@ -327,7 +327,7 @@ export default async function LegalPage({ params }: Props) {
             </h2>
             <p className="text-sm text-neutral-600 font-light leading-relaxed">
               {isFr
-                ? "Pour toute question relative aux presentes mentions legales, contactez-nous a :"
+                ? "Pour toute question relative aux présentes mentions légales, contactez-nous à :"
                 : "For any questions regarding these legal notices, contact us at:"}
               <br />
               <a href="mailto:contact@taxineo.fr" className="underline">
