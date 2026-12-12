@@ -6,10 +6,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { driverPool } from "@/lib/demo";
 import { notifyDriverWeekly } from "@/lib/push";
+import { monitoredCron } from "@/lib/monitor";
 
 export const maxDuration = 300;
 
-export async function GET(request: NextRequest) {
+async function run(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
   const authorized =
     secret &&
@@ -38,3 +39,5 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({ drivers: sent, timestamp: new Date().toISOString() });
 }
+
+export const GET = monitoredCron("weekly-driver-summary", run);

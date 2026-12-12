@@ -2,8 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { runEscalation } from "@/lib/escalation";
 import { approveExpiredCartes, sendCarteProReminders } from "@/lib/carte-pro";
 import { prisma } from "@/lib/prisma";
+import { monitoredCron } from "@/lib/monitor";
 
-export async function GET(request: NextRequest) {
+async function run(request: NextRequest) {
   const authHeader = request.headers.get("authorization");
   const querySecret = request.nextUrl.searchParams.get("secret");
   const expectedSecret = process.env.CRON_SECRET;
@@ -47,3 +48,5 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Internal error", details: String(error) }, { status: 500 });
   }
 }
+
+export const GET = monitoredCron("escalate-bookings", run);

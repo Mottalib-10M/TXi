@@ -3,10 +3,11 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { radarStationsInUse, rebuildSchedule } from "@/lib/radar";
+import { monitoredCron } from "@/lib/monitor";
 
 export const maxDuration = 300;
 
-export async function GET(request: NextRequest) {
+async function run(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
   const authorized =
     secret &&
@@ -16,3 +17,5 @@ export async function GET(request: NextRequest) {
   const result = await rebuildSchedule(await radarStationsInUse());
   return NextResponse.json({ ...result, timestamp: new Date().toISOString() });
 }
+
+export const GET = monitoredCron("radar-schedule", run);

@@ -12,6 +12,7 @@ import { AppTabBar } from "@/components/AppTabBar";
 import { AppProgress } from "@/components/AppProgress";
 import { AppSplash } from "@/components/AppSplash";
 import { APP_SCRIPT } from "@/lib/nativeApp";
+import { ErrorReporter } from "@/components/analytics/ErrorReporter";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
 
@@ -171,6 +172,7 @@ export default async function LocaleLayout({
             <AppSplash />
             <AppProgress />
             <NativeBridge />
+            <ErrorReporter />
             <ImpersonationBanner />
             <div id="main-content" />
             {children}

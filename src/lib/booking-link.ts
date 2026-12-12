@@ -42,3 +42,10 @@ export function clientBookingUrl(baseUrl: string, bookingId: string, locale: "fr
   if (locale !== "fr") params.set("l", locale);
   return `${baseUrl}/api/reservation?${params}`;
 }
+
+/** En ligne : une demande encore en attente s'annule à tout moment (aucun chauffeur ne s'est engagé) ;
+ *  une course acceptée, jusqu'à 6 h avant la prise en charge. Ensuite, le client prévient le chauffeur. */
+export function canClientCancel(b: { status: string; requestedDate: Date }, now = Date.now()): boolean {
+  if (b.status === "PENDING") return true;
+  return b.status === "ACCEPTED" && b.requestedDate.getTime() - now >= 6 * 60 * 60 * 1000;
+}

@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { prisma } from "@/lib/prisma";
-import { bookingCookieName, bookingLinkExpired, clientBookingToken, sameToken } from "@/lib/booking-link";
+import { bookingCookieName, bookingLinkExpired, canClientCancel, clientBookingToken, sameToken } from "@/lib/booking-link";
+import { cancelReservation } from "./actions";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
@@ -45,6 +46,8 @@ export default async function ReservationPage({ params }: Props) {
   const price = booking.lockedPrice ?? booking.estimatedPrice;
   const driver = booking.status === "ACCEPTED" ? booking.driver : null;
   const closed = booking.status === "REJECTED" || booking.status === "CANCELLED";
+  const open = booking.status === "PENDING" || booking.status === "ACCEPTED";
+  const cancellable = open && canClientCancel(booking);
 
   const rows: [string, string][] = [
     [t("departure"), booking.departureName],
@@ -85,6 +88,21 @@ export default async function ReservationPage({ params }: Props) {
             )}
           </div>
         )}
+
+        {cancellable && (
+          <details className="mt-6 group">
+            <summary className="list-none cursor-pointer w-full rounded-xl border border-neutral-300 py-3 text-center text-sm font-medium text-neutral-700 hover:bg-neutral-50 group-open:hidden">
+              {t("cancel")}
+            </summary>
+            <form action={cancelReservation.bind(null, id, locale)} className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm">
+              <p className="text-red-800">{t("cancelConfirmText")}</p>
+              <button type="submit" className="mt-3 w-full rounded-xl bg-red-600 py-3 font-medium text-white hover:bg-red-700">
+                {t("cancelConfirm")}
+              </button>
+            </form>
+          </details>
+        )}
+        {open && !cancellable && <p className="mt-6 text-sm text-neutral-500">{t("cancelTooLate")}</p>}
 
         {closed && (
           <Link href="/" className="block w-full mt-6 bg-neutral-950 text-white rounded-xl py-3 text-center text-sm font-medium">

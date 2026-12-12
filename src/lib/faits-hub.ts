@@ -80,11 +80,9 @@ export function faitsGare(s: Station, loc: "fr" | "en"): string[] {
 export function faitsVille(c: import("@/data/cities").City, loc: "fr" | "en"): string[] {
   const fr = loc === "fr";
   const p: string[] = [];
-  if (c.driverCount && c.avgWaitTime) {
-    p.push(fr
-      ? `${c.driverCount} chauffeurs partenaires couvrent ${c.name}, pour une attente moyenne de ${c.avgWaitTime}.`
-      : `${c.driverCount} partner drivers cover ${c.name}, for an average wait of ${c.avgWaitTime}.`);
-  }
+  p.push(fr
+    ? `Un réseau dense de taxis agréés couvre ${c.name} et ses environs.`
+    : `A dense network of licensed taxis covers ${c.name} and its surroundings.`);
   if (c.population) {
     p.push(fr
       ? `${c.name} compte environ ${c.population.toLocaleString("fr-FR")} habitants, ce qui explique la densité de l'offre de taxis.`

@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useSession, signOut } from "next-auth/react";
 import { Icon } from "@iconify/react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/ui/Logo";
 import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
@@ -11,6 +11,8 @@ import { trackLogout } from "@/lib/analytics";
 
 export function Navbar({ minimal = false }: { minimal?: boolean }) {
   const t = useTranslations("nav");
+  // /chauffeur (page des cartes de visite) n'existe qu'en français.
+  const driverHref = useLocale() === "fr" ? "/chauffeur" : "/devenir-chauffeur";
   const { data: session, status } = useSession();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -106,7 +108,7 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
                     {[
                       { href: "/solutions/particulier", icon: "solar:user-linear", label: t("solutionParticulier"), desc: t("solutionParticulierDesc") },
                       { href: "/solutions/taxi-medical", icon: "solar:heart-pulse-linear", label: t("solutionTaxiMedical"), desc: t("solutionTaxiMedicalDesc") },
-                      { href: "/devenir-chauffeur", icon: "solar:steering-wheel-linear", label: t("becomeDriver"), desc: t("becomeDriverDesc") },
+                      { href: driverHref, icon: "solar:steering-wheel-linear", label: t("becomeDriver"), desc: t("becomeDriverDesc") },
                     ].map((item) => (
                       <Link
                         key={item.href}
@@ -321,7 +323,7 @@ export function Navbar({ minimal = false }: { minimal?: boolean }) {
                   {[
                     { href: "/solutions/particulier", label: t("solutionParticulier") },
                     { href: "/solutions/taxi-medical", label: t("solutionTaxiMedical") },
-                    { href: "/devenir-chauffeur", label: t("becomeDriver") },
+                    { href: driverHref, label: t("becomeDriver") },
                   ].map((item) => (
                     <Link
                       key={item.href}

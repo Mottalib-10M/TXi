@@ -446,10 +446,6 @@ export default async function HomePage() {
                   </div>
                   <h3 className="text-sm font-medium tracking-tight">Taxi {city.name}</h3>
                 </div>
-                <div className="flex items-center justify-between text-xs text-neutral-500 font-light">
-                  <span>{city.driverCount}+ {tc("drivers")}</span>
-                  <span>{city.avgWaitTime} {tc("wait")}</span>
-                </div>
               </Link>
             ))}
           </div>

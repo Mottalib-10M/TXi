@@ -150,7 +150,6 @@ export function generateTmHero(city: City, loc: Loc): { heroTitle: string; heroS
 export function generateTmIntro(city: City, tmCity: TaxiMedicalCityData, loc: Loc): { introBody: string; introComplement: string } {
   const pop = formatPop(city.population, loc);
   const hospitals = joinList(topHospitals(tmCity, 4), loc);
-  const drivers = city.driverCount;
 
   if (loc === "fr") {
     return {
@@ -165,7 +164,7 @@ Pour les patients suivant un traitement régulier (dialyse 3 fois par semaine, c
 
 Les patients en affection de longue durée (ALD), en accident du travail (AT), en invalidité, ou bénéficiant de la CMU-C ou de l’ACS bénéficient d’une prise en charge à 100 % par la Sécurité sociale. Pour les autres patients, la prise en charge est de 65 %, le complément pouvant être assuré par la mutuelle.
 
-Nos ${drivers}+ chauffeurs partenaires à ${city.name} sont tous conventionnés CPAM, équipés pour le tiers payant (télétransmission des feuilles de soins), et formés à l’accueil des patients fragiles, âgés ou à mobilité réduite. Chaque véhicule est équipé d’une trousse de premiers secours, d’un brancard et, pour les véhicules PMR, d’une rampe d’accès et de fixations pour fauteuil roulant.`,
+À ${city.name}, un réseau dense de taxis conventionnés CPAM assure ces transports : équipés pour le tiers payant (télétransmission des feuilles de soins), ils sont formés à l’accueil des patients fragiles, âgés ou à mobilité réduite. Chaque véhicule est équipé d’une trousse de premiers secours, d’un brancard et, pour les véhicules PMR, d’une rampe d’accès et de fixations pour fauteuil roulant.`,
     };
   }
 
@@ -181,7 +180,7 @@ For patients undergoing regular treatment (dialysis 3 times a week, chemotherapy
 
 Patients with long-term conditions (ALD), work-related injuries (AT), disability, or covered by CMU-C or ACS benefit from 100% coverage by the French national health insurance. For other patients, coverage is 65%, with the remainder potentially covered by supplementary health insurance (mutuelle).
 
-Our ${drivers}+ partner drivers in ${city.name} are all CPAM-approved, equipped for third-party billing (electronic claims transmission), and trained in welcoming vulnerable, elderly or mobility-impaired patients. Each vehicle is equipped with a first-aid kit, a stretcher and, for wheelchair-accessible vehicles, an access ramp and wheelchair securing systems.`,
+In ${city.name}, a dense network of CPAM-approved taxis handles these journeys: equipped for third-party billing (electronic claims transmission), they are trained in welcoming vulnerable, elderly or mobility-impaired patients. Each vehicle is equipped with a first-aid kit, a stretcher and, for wheelchair-accessible vehicles, an access ramp and wheelchair securing systems.`,
   };
 }
 

@@ -1,11 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { notifyDriver } from "@/lib/push";
-import { createNotification } from "@/lib/notifications";
-import { sendEmail, buildCancelledByClientDriverEmail } from "@/lib/email";
-import { format } from "date-fns";
-import { fr } from "date-fns/locale";
+import { cancelBookingByClient } from "@/lib/booking-cancel";
 
 export async function PATCH(
   request: Request,
@@ -26,10 +22,7 @@ export async function PATCH(
 
     const booking = await prisma.booking.findUnique({
       where: { id: params.id },
-      include: {
-        driver: { select: { firstName: true, lastName: true, email: true, notifyEmail: true } },
-        organization: { select: { name: true, contactName: true } },
-      },
+      select: { id: true, status: true, organizationId: true },
     });
 
     if (!booking || booking.organizationId !== session.user.id) {
@@ -43,44 +36,8 @@ export async function PATCH(
       );
     }
 
-    const wasAccepted = booking.status === "ACCEPTED";
-
-    await prisma.booking.update({
-      where: { id: params.id },
-      data: { status: "CANCELLED", cancelledBy: "CLIENT" },
-    });
-
-    createNotification({
-      type: "BOOKING_CANCELLED",
-      title: `Annulation #${booking.reference}`,
-      body: `${booking.clientName} — annulée par l'organisation`,
-      metadata: { bookingId: booking.id, reference: booking.reference },
-    });
-
-    // If the booking was ACCEPTED and there's a driver, notify them
-    if (wasAccepted && booking.driver && booking.driver.notifyEmail) {
-      try {
-        const dateStr = format(booking.requestedDate, "dd MMM yyyy 'à' HH:mm", { locale: fr });
-        const clientDisplayName = booking.organization
-          ? `${booking.clientName} (${booking.organization.name})`
-          : booking.clientName;
-
-        const mail = buildCancelledByClientDriverEmail({
-          driverName: booking.driver.firstName,
-          clientName: clientDisplayName,
-          departure: booking.departureName,
-          arrival: booking.arrivalName,
-          date: dateStr,
-          reference: booking.reference,
-          price: booking.lockedPrice,
-        });
-        await sendEmail({ to: booking.driver.email, ...mail });
-      } catch (error) {
-        console.error("Failed to send cancellation email to driver:", error);
-      }
-    }
-    if (wasAccepted && booking.driver) {
-      await notifyDriver(booking.driverId, "rideCancelledByClient", { from: booking.departureName, to: booking.arrivalName, date: booking.requestedDate });
+    if (!(await cancelBookingByClient(booking.id, "annulée par l'organisation"))) {
+      return NextResponse.json({ error: "Seules les courses en attente ou acceptées peuvent être annulées" }, { status: 400 });
     }
 
     return NextResponse.json({ message: "Course annulée" });

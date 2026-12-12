@@ -29,6 +29,7 @@ export default function InscriptionPage() {
     ? (rawType as ProfileType)
     : null;
   const referralCode = searchParams.get("ref");
+  const source = searchParams.get("src") || undefined; // page /chauffeur : ?src=carte pour mesurer les cartes de visite
   const redirect = searchParams.get("redirect");
   const isFromBooking = initialType === "particulier" && searchParams.get("from") === "booking";
   const [prefillName, setPrefillName] = useState("");
@@ -223,6 +224,7 @@ export default function InscriptionPage() {
       vehiclePhotoBase64: vehiclePhotoBase64 || undefined,
       carteProBase64: carteProBase64 || undefined,
       referredByCode: referralCode || undefined,
+      source,
       locale,
       turnstileToken,
       _hp: hp,

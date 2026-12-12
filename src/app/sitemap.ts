@@ -46,6 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { ...localizedUrls("/"), lastModified: majDe("/"), changeFrequency: "weekly", priority: 1 },
     { ...localizedUrls("/comment-ca-marche"), lastModified: majDe("/comment-ca-marche"), changeFrequency: "monthly", priority: 0.7 },
     { ...localizedUrls("/contact"), lastModified: majDe("/contact"), changeFrequency: "monthly", priority: 0.6 },
+    { url: `${baseUrl}/chauffeur`, lastModified: majDe("/chauffeur"), changeFrequency: "monthly", priority: 0.7 },
     { ...localizedUrls("/devenir-chauffeur"), lastModified: majDe("/devenir-chauffeur"), changeFrequency: "monthly", priority: 0.7 },
     // Directories
     { ...localizedUrls("/villes"), lastModified: majDe("/villes"), changeFrequency: "monthly", priority: 0.7 },

@@ -25,6 +25,7 @@ const driverSchema = z.object({
   vehiclePhotoBase64: z.string().optional(),
   carteProBase64: z.string().optional(),
   referredByCode: z.string().optional(),
+  source: z.string().regex(/^[a-z0-9_-]{1,32}$/i).optional().catch(undefined),
 });
 
 const orgSchema = z.object({
@@ -202,7 +203,7 @@ export async function POST(request: Request) {
 
       await sendVerificationEmail(data.email, data.firstName, locale);
       if (carteProUrl) await notifyAdminsCartePro(driver!.id, true);
-      serverTrack(driver!.id, "signed_up", { role: "driver", referred: Boolean(data.referredByCode), has_carte_pro: Boolean(carteProUrl) }, { signed_up_at: new Date().toISOString(), signup_role: "driver" });
+      serverTrack(driver!.id, "signed_up", { role: "driver", referred: Boolean(data.referredByCode), source: data.source ?? null, has_carte_pro: Boolean(carteProUrl) }, { signed_up_at: new Date().toISOString(), signup_role: "driver" });
 
       return NextResponse.json(
         { message: "OK", slug: driver!.slug },

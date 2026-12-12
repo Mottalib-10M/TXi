@@ -17,12 +17,13 @@ import {
   stationView,
   type RadarEvent,
 } from "@/lib/radar";
+import { monitoredCron } from "@/lib/monitor";
 
 export const maxDuration = 300;
 
 const MIN = 60_000;
 
-export async function GET(request: NextRequest) {
+async function run(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
   const authorized =
     secret &&
@@ -108,3 +109,5 @@ export async function GET(request: NextRequest) {
 
   return NextResponse.json({ drivers: drivers.length, live: Boolean(rt), created, sent, timestamp: now.toISOString() });
 }
+
+export const GET = monitoredCron("radar-alerts", run);

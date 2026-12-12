@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "@/i18n/navigation";
 import { Link } from "@/i18n/navigation";
-import { useTranslations, useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import { cities } from "@/data/cities";
 import { activeCitySlugs } from "@/data/page-whitelists";
 
@@ -34,7 +34,6 @@ const franceOutline =
 
 export function FranceMapSection() {
   const t = useTranslations("city");
-  const locale = useLocale();
   const router = useRouter();
   const [activeRegion, setActiveRegion] = useState<string | null>(null);
 
@@ -115,10 +114,6 @@ export function FranceMapSection() {
           const activeSlugs = region.slugs.filter((s) => activeCitySlugs.has(s));
           if (activeSlugs.length === 0) return null;
           const isActive = activeRegion === region.name;
-          const totalDrivers = activeSlugs.reduce((sum, slug) => {
-            const city = activeCities.find((c) => c.slug === slug);
-            return sum + (city?.driverCount || 0);
-          }, 0);
 
           return (
             <div
@@ -145,7 +140,7 @@ export function FranceMapSection() {
                     isActive ? "text-neutral-500" : "text-neutral-400"
                   }`}
                 >
-                  {activeSlugs.length} {activeSlugs.length > 1 ? t("cities") : t("city")} · {totalDrivers.toLocaleString(locale)}+ {t("drivers")}
+                  {activeSlugs.length} {activeSlugs.length > 1 ? t("cities") : t("city")}
                 </span>
               </div>
               <div className="flex flex-wrap gap-1.5">

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Icon } from "@iconify/react";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/ui/Logo";
@@ -8,6 +8,7 @@ import { LigneMaj } from "@/components/shared/LigneMaj";
 
 export function Footer() {
   const t = useTranslations("footer");
+  const driverHref = useLocale() === "fr" ? "/chauffeur" : "/devenir-chauffeur"; // /chauffeur : français seulement
 
   return (
     <footer className="bg-white border-t border-neutral-200 pt-16 pb-8">
@@ -82,7 +83,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/devenir-chauffeur" className="hover:text-neutral-900 transition-colors">
+                <Link href={driverHref} className="hover:text-neutral-900 transition-colors">
                   {t("whyTaxineo")}
                 </Link>
               </li>

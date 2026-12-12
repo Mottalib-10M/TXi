@@ -1,6 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import { Icon } from "@iconify/react";
+import { reportClientError } from "@/lib/client-error";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
@@ -13,8 +15,11 @@ export default function Error({
 }) {
   const t = useTranslations("error");
 
-  // Log error for debugging
-  console.error("[ErrorBoundary]", error.message, error.digest, error.stack);
+  // Suivi : la page a planté chez ce visiteur (client_error dans PostHog).
+  useEffect(() => {
+    console.error("[ErrorBoundary]", error.message, error.digest, error.stack);
+    reportClientError(error.message, { source: "error-boundary", digest: error.digest });
+  }, [error]);
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center px-6">

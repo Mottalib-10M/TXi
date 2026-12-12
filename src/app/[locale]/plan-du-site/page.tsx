@@ -80,6 +80,7 @@ export default async function PlanDuSitePage({ params }: PageProps) {
     { href: "/", label: "Accueil" },
     { href: "/comment-ca-marche", label: "Comment ça marche" },
     { href: "/contact", label: "Contact" },
+    ...(locale === "fr" ? [{ href: "/chauffeur", label: "Devenir taxi partenaire" }] : []),
     { href: "/devenir-chauffeur", label: "Devenir chauffeur" },
     { href: "/blog", label: "Blog" },
     { href: "/taxi-vs-vtc", label: "Taxi vs VTC" },
