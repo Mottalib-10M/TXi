@@ -33,19 +33,22 @@ interface TaxiResult {
 // variant « app » (page /app, celle de l'application) : le prix se calcule dès que
 // les deux adresses sont posées, le meilleur taxi s'affiche en grand avec un seul
 // bouton, les autres restent à un appui. Les pages publiques gardent le défaut.
-export function BookingForm({ variant = "default" }: { variant?: "default" | "app" } = {}) {
+// prefill (pages trajet) : départ et arrivée du trajet déjà posés, avec leurs coordonnées. Rien n'est
+// lancé d'office hors variant « app » : le visiteur précise son adresse ou appuie lui-même sur le bouton.
+export interface BookingPrefill { from: string; fromLat: number; fromLng: number; to: string; toLat: number; toLng: number }
+export function BookingForm({ variant = "default", prefill }: { variant?: "default" | "app"; prefill?: BookingPrefill } = {}) {
   const isApp = variant === "app";
   const t = useTranslations("booking");
   const tc = useTranslations("common");
   const locale = useLocale();
   const router = useRouter();
   const { data: session } = useSession();
-  const [departure, setDeparture] = useState("");
-  const [departureLat, setDepartureLat] = useState<number | undefined>();
-  const [departureLng, setDepartureLng] = useState<number | undefined>();
-  const [arrival, setArrival] = useState("");
-  const [arrivalLat, setArrivalLat] = useState<number | undefined>();
-  const [arrivalLng, setArrivalLng] = useState<number | undefined>();
+  const [departure, setDeparture] = useState(prefill?.from ?? "");
+  const [departureLat, setDepartureLat] = useState<number | undefined>(prefill?.fromLat);
+  const [departureLng, setDepartureLng] = useState<number | undefined>(prefill?.fromLng);
+  const [arrival, setArrival] = useState(prefill?.to ?? "");
+  const [arrivalLat, setArrivalLat] = useState<number | undefined>(prefill?.toLat);
+  const [arrivalLng, setArrivalLng] = useState<number | undefined>(prefill?.toLng);
   const [passengers, setPassengers] = useState(1);
   const [scheduleLater, setScheduleLater] = useState(false);
   const [scheduledDate, setScheduledDate] = useState("");

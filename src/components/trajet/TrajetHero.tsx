@@ -9,6 +9,10 @@ export async function TrajetHero({ trajet }: { trajet: Trajet }) {
   const t = await getTranslations("trajet");
   const locale = await getLocale();
   const loc = locale === "en" ? "en" : "fr";
+  // Formulaire prérempli avec les deux villes du trajet, seulement si leurs coordonnées sont connues.
+  const prefill = trajet.fromLat && trajet.fromLng && trajet.toLat && trajet.toLng
+    ? { from: trajet.from, fromLat: trajet.fromLat, fromLng: trajet.fromLng, to: trajet.to, toLat: trajet.toLat, toLng: trajet.toLng }
+    : undefined;
 
   return (
     <section className="pt-4 pb-12 md:pt-0 md:pb-20">
@@ -30,7 +34,7 @@ export async function TrajetHero({ trajet }: { trajet: Trajet }) {
             </div>
           </div>
           <div className="fade-up fade-up-delay-1 md:col-start-2 md:row-start-1 md:row-span-2">
-            <BookingForm />
+            <BookingForm prefill={prefill} />
           </div>
           {/* RECETTE §5 (2026-10-11) : titre et réponse courte, puis le simulateur ;
               le paragraphe citable passe juste en dessous ; la date
