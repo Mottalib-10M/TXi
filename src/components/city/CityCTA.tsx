@@ -2,7 +2,8 @@ import { Link } from "@/i18n/navigation";
 import { Icon } from "@iconify/react";
 import { getTranslations } from "next-intl/server";
 
-export async function CityCTA({ cityName }: { cityName: string }) {
+// bookHref / contactHref : pour les pages sans formulaire (guides), où « #reserver » et « #contact » ne mènent nulle part.
+export async function CityCTA({ cityName, bookHref = "#reserver", contactHref = "#contact" }: { cityName: string; bookHref?: string; contactHref?: string }) {
   const t = await getTranslations("city");
 
   return (
@@ -20,14 +21,14 @@ export async function CityCTA({ cityName }: { cityName: string }) {
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link
-                href="#reserver"
+                href={bookHref}
                 className="inline-flex items-center gap-2 bg-white text-neutral-950 px-6 py-3 rounded-full text-sm font-medium hover:bg-neutral-100 transition-colors btn-lift"
               >
                 {t("ctaBookNow")}
                 <Icon icon="solar:arrow-right-linear" />
               </Link>
               <Link
-                href="#contact"
+                href={contactHref}
                 className="inline-flex items-center gap-2 bg-neutral-800 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-neutral-700 transition-colors border border-neutral-700 btn-lift"
               >
                 {t("ctaContactUs")}

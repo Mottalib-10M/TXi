@@ -127,7 +127,7 @@ export default async function GuidePage({ params }: PageProps) {
         <GuideContent guide={guide} />
         <CityFAQ cityName={guide.title} faq={guide.i18n[loc].faq} />
         <GuideRelated currentSlug={guide.slug} />
-        <CityCTA cityName="TaxiNeo" />
+        <CityCTA cityName="TaxiNeo" bookHref="/#reserver" contactHref="/contact" />
       </main>
 
       <Footer />
