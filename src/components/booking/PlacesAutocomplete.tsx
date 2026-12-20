@@ -143,6 +143,7 @@ export function PlacesAutocomplete({
           value={value}
           onChange={(e) => handleInputChange(e.target.value)}
           onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
+          onKeyDown={(e) => e.key === "Escape" && setShowSuggestions(false)}
           placeholder={placeholder}
           aria-label={placeholder}
           className="bg-transparent w-full text-sm font-medium outline-none text-neutral-900 placeholder:text-neutral-500 placeholder:font-light"

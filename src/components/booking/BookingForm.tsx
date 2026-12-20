@@ -166,6 +166,14 @@ export function BookingForm({ variant = "default", prefill }: { variant?: "defau
 
   const best = results[0];
 
+  // Texte tapé sans adresse choisie dans la liste, ou un seul des deux lieux posé.
+  const searchHint =
+    departure && !departureLat ? t("pickFromList", { field: t("departurePlaceholder") })
+    : arrival && !arrivalLat ? t("pickFromList", { field: t("destinationPlaceholder") })
+    : departure && !arrival ? t("fillOther", { field: t("destinationPlaceholder") })
+    : arrival && !departure ? t("fillOther", { field: t("departurePlaceholder") })
+    : "";
+
   async function handleBooking() {
     if (!selectedTaxi || !clientName || !clientEmail) return;
     setSubmitting(true);
@@ -306,6 +314,7 @@ export function BookingForm({ variant = "default", prefill }: { variant?: "defau
               }}
               className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 bg-white border border-neutral-200 rounded-full flex items-center justify-center hover:bg-neutral-50 hover:border-neutral-400 transition-all shadow-sm"
               title={t("swapTooltip")}
+              aria-label={t("swapTooltip")}
             >
               <Icon icon="solar:sort-vertical-linear" className="text-neutral-500 text-base" />
             </button>
@@ -385,8 +394,16 @@ export function BookingForm({ variant = "default", prefill }: { variant?: "defau
             </div>
           )}
 
+          {/* Bouton grisé : dire pourquoi. N'apparaît qu'après une saisie : rien de plus dans le texte affiché au chargement. */}
+          {searchHint && (
+            <p id="booking-search-hint" role="status" className="text-xs text-neutral-600 mt-4 -mb-2 ml-1">
+              {searchHint}
+            </p>
+          )}
+
           <button
             type="submit"
+            aria-describedby={searchHint ? "booking-search-hint" : undefined}
             disabled={!departure || !arrival || !departureLat || !arrivalLat || loading}
             className="w-full mt-6 bg-neutral-950 text-white rounded-xl py-4 text-sm font-medium hover:bg-neutral-800 transition-colors focus:ring-4 focus:ring-neutral-200 btn-lift disabled:opacity-50 disabled:cursor-not-allowed"
           >

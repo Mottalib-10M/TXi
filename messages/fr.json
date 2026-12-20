@@ -279,6 +279,8 @@
     "departurePlaceholder": "Lieu de départ",
     "destinationPlaceholder": "Destination",
     "swapTooltip": "Inverser départ et destination",
+    "pickFromList": "{field} : choisissez une adresse dans la liste proposée. Aucune proposition ? Essayez le nom de la ville, de la gare ou de l'aéroport.",
+    "fillOther": "Indiquez aussi : {field}.",
     "scheduled": "Planifié",
     "now": "Maintenant",
     "selectDateTime": "Sélectionnez une date et heure pour votre course",

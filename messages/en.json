@@ -279,6 +279,8 @@
     "departurePlaceholder": "Pickup location",
     "destinationPlaceholder": "Destination",
     "swapTooltip": "Swap pickup and destination",
+    "pickFromList": "{field}: pick an address from the suggested list. No suggestion? Try the name of the town, station or airport.",
+    "fillOther": "Please also fill in: {field}.",
     "scheduled": "Scheduled",
     "now": "Now",
     "selectDateTime": "Select a date and time for your ride",
